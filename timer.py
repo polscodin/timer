@@ -21,12 +21,9 @@ hourbox.place(x=100,y=40)
 minutebox.place(x=200,y=40)
 secondbox.place(x=300,y=40)
 
-
-
-
-
 def start_timer():
     try:
+        
         temp = int(hour.get()) * 3600 + int(minute.get()) * 60 + int(second.get())
     except:
         print("please input the right value")
@@ -34,22 +31,21 @@ def start_timer():
     while temp > -1:
         mins,secs = divmod(temp,60)
 
-    hours = 00
-    if mins > 60:
-        hours,mins = divmod(mins,60)
+        hours = 00
+        if mins > 60:
+            hours,mins = divmod(mins,60)
 
-    hour.set("{00:2d}".format(hours))
-    minute.set("{00:2d}".format(mins))
-    second.set("{00:2d}".format(secs))
-    window.update()
+        hour.set("{00:2d}".format(hours))
+        minute.set("{00:2d}".format(mins))
+        second.set("{00:2d}".format(secs))
+        window.update()
 
 
-    time.sleep(1)
+        time.sleep(1)
 
-    if temp == 00:
-        messagebox.showinfo("Timer","Times up !")
-
-    temp -= 1
+        if temp == 00:
+            messagebox.showinfo("Timer","Times up !")
+        temp -= 1        
 
 timer_button = Button(width=15,height=3,fg="white",bg="black",text="set timer",font=("Arial",16),command=start_timer)
 
